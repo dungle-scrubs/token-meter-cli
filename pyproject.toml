@@ -1,0 +1,23 @@
+[project]
+name = "token-meter-cli"
+version = "0.1.0"
+description = "Compare coding-agent token usage without double-counting cached input."
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["typer>=0.29.5,<1", "rich>=13", "pydantic>=2.11,<3"]
+
+[project.scripts]
+token-meter = "token_meter_cli.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "token_meter_cli"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff", "ty"]
+
+[tool.ruff.lint]
+extend-select = ["I"]
